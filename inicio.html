@@ -1,0 +1,122 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+
+    <link rel="icon" href="img/logo1.png">
+    <link rel="stylesheet" href="css/estilo.css">
+
+    <style>
+        .bienvenida {
+            text-align: center;
+            color: white;
+        }
+
+        .bienvenida h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .bienvenida p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .avatar-grande {
+            width: 140px;
+            border-radius: 50%;
+            margin: 20px 0;
+            border: 4px solid white;
+            box-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
+    .btn-basico{
+
+        display: inline-block;
+
+        margin-top: 15px;
+
+        padding: 12px 25px;
+
+        background: #4CAF50;
+
+        color: white;
+
+        text-decoration: none;
+
+        border-radius: 12px;
+
+        font-size: 18px;
+
+        font-weight: bold;
+
+        transition: 0.3s;
+
+    }
+
+    .btn-basico:hover{
+
+        background: #45a049;
+
+        transform: scale(1.05);
+    }
+
+    </style>
+</head>
+<body>
+
+<div class="container bienvenida">
+
+    <h1>Bienvenido a la plataforma</h1>
+
+    <img id="avatar" class="avatar-grande">
+
+    <p id="nombreUsuario"></p>
+    <button onclick="window.location.href='basico4.html'" class="btn-basico">
+        4° Básico
+    </button>
+
+</div>
+
+<script>
+    const nombre = localStorage.getItem("nombre");
+    const avatar = localStorage.getItem("avatar");
+
+    // seguridad
+    if (!nombre || !avatar) {
+        window.location.href = "index.html";
+    }
+
+    document.getElementById("nombreUsuario").innerText = nombre;
+    document.getElementById("avatar").src = avatar;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+window.onload = function () {
+    const duration = 2000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 7,
+            angle: 60,
+            spread: 80,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 7,
+            angle: 120,
+            spread: 80,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+};
+
+</script>
+</body>
+</html>

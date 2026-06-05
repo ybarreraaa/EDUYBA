@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego 5</title>
+    <link rel="stylesheet" href="css/juegos.css">
+</head>
+<body>
+
+<header>
+    <div>Juego 5: Comprensión</div>
+    <div>⭐ Puntaje: <span id="puntaje">0</span></div>
+</header>
+
+<div class="contenedor">
+    <h1>Relaciona cada pregunta con su respuesta</h1>
+
+    <div class="zona" data-respuesta="abuelita" ondrop="soltar(event)" ondragover="permitirSoltar(event)">¿A quién visitaba Caperucita?</div>
+    <div class="zona" data-respuesta="bosque" ondrop="soltar(event)" ondragover="permitirSoltar(event)">¿Dónde encontró al lobo?</div>
+    <div class="zona" data-respuesta="lobo" ondrop="soltar(event)" ondragover="permitirSoltar(event)">¿Quién engañó a Caperucita?</div>
+
+    <br>
+
+    <div id="op1" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="lobo">El lobo</div>
+    <div id="op2" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="abuelita">Su abuelita</div>
+    <div id="op3" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="bosque">En el bosque</div>
+
+    <br>
+
+    <button onclick="validarJuego('final.html')">Finalizar</button>
+    <button onclick="reiniciar()">Reintentar</button>
+
+    <p id="mensaje"></p>
+</div>
+
+<script src="js/juegos.js"></script>
+</body>
+</html>

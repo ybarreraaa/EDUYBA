@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego 3</title>
+    <link rel="stylesheet" href="css/juegos.css">
+</head>
+<body>
+
+<header>
+    <div>Juego 3: Orden del cuento</div>
+    <div>⭐ Puntaje: <span id="puntaje">0</span></div>
+</header>
+
+<div class="contenedor">
+    <h1>Ordena los hechos del cuento</h1>
+
+    <div class="zona" data-respuesta="inicio" ondrop="soltar(event)" ondragover="permitirSoltar(event)">1</div>
+    <div class="zona" data-respuesta="medio" ondrop="soltar(event)" ondragover="permitirSoltar(event)">2</div>
+    <div class="zona" data-respuesta="final" ondrop="soltar(event)" ondragover="permitirSoltar(event)">3</div>
+
+    <br>
+
+    <div id="op1" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="medio">Caperucita encuentra al lobo</div>
+    <div id="op2" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="final">El leñador ayuda</div>
+    <div id="op3" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="inicio">Su mamá le da una canasta</div>
+
+    <br>
+    <button onclick="validarJuego()">Finalizar</button>
+    <button onclick="reiniciar()">Reintentar</button>
+
+    <p id="mensaje"></p>
+</div>
+
+<script src="js/juego3.js"></script>
+</body>
+</html>

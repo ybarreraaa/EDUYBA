@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+
+    <link rel="icon" href="img/logo1.png">
+    <link rel="stylesheet" href="css/estilo.css">
+
+
+</head>
+<body>
+
+    <div class="container">
+    <img src="img/logo2.jpeg" class="logo">
+
+    <h1>BIENVENIDO</h1>
+
+    <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+    <h3>Selecciona tu avatar</h3>
+
+    <div class="avatars">
+        <img src="img/avatar1.jpeg" onclick="seleccionarAvatar(this)">
+        <img src="img/avatar2.jpeg" onclick="seleccionarAvatar(this)">
+        <img src="img/avatar3.jpeg" onclick="seleccionarAvatar(this)">
+        <img src="img/avatar4.jpeg" onclick="seleccionarAvatar(this)">
+        <img src="img/avatar5.jpeg" onclick="seleccionarAvatar(this)">
+        <img src="img/avatar6.jpeg" onclick="seleccionarAvatar(this)">
+    </div>
+
+    <br>
+    <button onclick="validar()">Entrar</button>
+</div>
+
+<script src="js/bienvenida.js"></script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Comic Sans MS', sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#0ea5e9,#8b5cf6,#ec4899,#22c55e);
+    background-size:400% 400%;
+    animation:fondo 12s ease infinite;
+    color:white;
+}
+
+/* FONDO ANIMADO */
+
+@keyframes fondo{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* BURBUJAS */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    filter:blur(50px);
+    animation:mover 10s infinite alternate;
+}
+
+body::before{
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    bottom:-100px;
+    right:-100px;
+}
+
+@keyframes mover{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(60px);
+    }
+}
+
+/* INICIO */
+
+.inicio{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.panel-inicio{
+    width:90%;
+    max-width:800px;
+    padding:50px;
+    border-radius:40px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    animation:entrada 1s ease;
+}
+
+.panel-inicio h1{
+    font-size:70px;
+    margin-bottom:20px;
+    text-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.panel-inicio p{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.instrucciones{
+    margin-top:30px;
+    background:rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:25px;
+}
+
+.instrucciones h2{
+    margin-bottom:15px;
+    font-size:38px;
+}
+
+.instrucciones p{
+    font-size:24px;
+}
+
+/* BOTON */
+
+button{
+    margin-top:35px;
+    background:linear-gradient(45deg,#facc15,#f97316);
+    border:none;
+    color:white;
+    padding:22px 55px;
+    border-radius:25px;
+    font-size:30px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+button:hover{
+    transform:scale(1.1) rotate(-2deg);
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:25px;
+}
+
+header h1{
+    font-size:60px;
+    text-shadow:0 5px 10px rgba(0,0,0,0.3);
+}
+
+.info{
+    margin-top:15px;
+    font-size:35px;
+    font-weight:bold;
+}
+
+/* TABLERO */
+
+.tablero{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,220px);
+    gap:30px;
+    justify-content:center;
+    padding:30px;
+}
+
+/* CARTAS GRANDES */
+
+.carta{
+    width:220px;
+    height:220px;
+    border-radius:35px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+    color:#111827;
+    cursor:pointer;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.35),
+    inset 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* BRILLO */
+
+.carta::before{
+    content:"";
+    position:absolute;
+    width:150%;
+    height:150%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+
+    transform:rotate(25deg);
+    left:-180%;
+    transition:0.7s;
+}
+
+.carta:hover::before{
+    left:180%;
+}
+
+.carta:hover{
+    transform:
+    translateY(-15px)
+    scale(1.05)
+    rotate(2deg);
+}
+
+.tapada{
+    background:linear-gradient(145deg,#334155,#1e293b);
+    color:white;
+}
+
+.correcta{
+    background:linear-gradient(145deg,#22c55e,#16a34a);
+    color:white;
+    animation:correcta 0.6s;
+}
+
+.carta img{
+    width:150px;
+    animation:flotar 2s infinite ease-in-out;
+}
+
+/* ANIMACIONES */
+
+@keyframes entrada{
+    from{
+        opacity:0;
+        transform:scale(0.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes correcta{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.15);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes flotar{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* GANADOR */
+
+.ganador{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:100;
+    animation:fade 1s;
+}
+
+.ganador h1{
+    font-size:90px;
+    margin-bottom:25px;
+}
+
+.ganador p{
+    font-size:40px;
+}
+
+.oculto{
+    display:none;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+/* ========================= */
+/* MENSAJES */
+/* ========================= */
+
+#mensaje{
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    margin-top:15px;
+    min-height:40px;
+}
+
+.mensajeCorrecto{
+    color:#22c55e;
+    animation:zoom 0.5s;
+}
+
+.mensajeError{
+    color:#ef4444;
+    animation:zoom 0.5s;
+}
+
+@keyframes zoom{
+
+    0%{
+        transform:scale(0.5);
+        opacity:0;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ========================= */
+/* PANTALLA FINAL */
+/* ========================= */
+
+.ganador{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #9333ea,
+        #ec4899
+    );
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:9999;
+
+    animation:fade 1s;
+}
+
+.ganador h1{
+
+    font-size:70px;
+
+    color:white;
+
+    text-shadow:
+    0 4px 10px rgba(0,0,0,.3);
+
+    margin-bottom:20px;
+}
+
+.ganador h2{
+
+    font-size:60px;
+
+    margin-bottom:20px;
+
+    animation:estrellas 1s infinite;
+}
+
+.ganador p{
+
+    font-size:30px;
+
+    color:white;
+
+    margin:10px;
+}
+
+.ganador button{
+
+    margin-top:25px;
+
+    background:#facc15;
+
+    color:#111827;
+
+    border:none;
+
+    padding:18px 40px;
+
+    border-radius:20px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.ganador button:hover{
+
+    transform:scale(1.1);
+}
+
+/* ========================= */
+/* ESTRELLAS */
+/* ========================= */
+
+@keyframes estrellas{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* ========================= */
+/* EFECTO APARECER */
+/* ========================= */
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}

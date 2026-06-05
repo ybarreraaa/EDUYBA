@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Caperucita Roja</title>
+
+    <link rel="stylesheet"
+    href="css/aprendizaje.css">
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>📖 Caperucita Roja</h1>
+
+    <h2>Escucha el cuento y aprende</h2>
+
+    <img
+    src="img/caperucita.jpg"
+    class="imagen">
+
+    <!-- BOTONES -->
+
+    <div class="botones">
+
+        <button onclick="leerTexto()">
+            🔊 Leer
+        </button>
+
+        <button onclick="velocidadLenta()">
+            🐢 Lento
+        </button>
+
+        <button onclick="velocidadNormal()">
+            😊 Normal
+        </button>
+
+        <button onclick="velocidadRapida()">
+            ⚡ Rápido
+        </button>
+
+        <button onclick="detener()">
+            ⏹ Detener
+        </button>
+
+    </div>
+
+    <div id="estado" style="font-size: 18px; margin: 10px 0; font-weight: bold; color: #4a5568;">😊 Velocidad: Normal</div>
+
+    <!-- CUENTO -->
+
+    <div id="cuento"
+    class="cuento">
+
+    </div>
+
+    <!-- ENSEÑANZA -->
+
+    <div class="explicacion">
+
+        <h3>
+            💡 Enseñanza del cuento
+        </h3>
+
+        <p>
+
+            Debemos escuchar los consejos de nuestra familia y tener cuidado con las personas desconocidas.
+
+        </p>
+
+    </div>
+
+    <!-- BOTÓN PARA LOS JUEGOS -->
+
+    <div class="jugar" id="btn-jugar-container" style="display: none;">
+
+        <a
+        href="juego1.html"
+        class="btn-jugar">
+
+            🎮 Comenzar Juegos
+
+        </a>
+
+    </div>
+
+</div>
+
+<script src="js/aprendizaje.js"></script>
+
+</body>
+</html>

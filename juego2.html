@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego 2 - Verdadero o Falso</title>
+
+    <link rel="stylesheet" href="css/juegos.css">
+</head>
+<body>
+
+<header>
+    <div>📖 Juego 2: Comprensión Lectora</div>
+    <div>⭐ Puntaje: <span id="puntaje">0</span></div>
+</header>
+
+<div class="contenedor">
+
+    <img
+    src="img/caperucita.jpg"
+    alt="Caperucita Roja"
+    class="imagen-juego">
+
+    <h1>Verdadero o Falso</h1>
+
+    <!-- PREGUNTA 1 -->
+
+    <div class="pregunta">
+
+        <p>
+            1. Caperucita llevaba una canasta para su abuelita.
+        </p>
+
+        <button class="audio"
+        onclick="leerPregunta('Caperucita llevaba una canasta para su abuelita')">
+            🔊 Escuchar
+        </button>
+
+        <br><br>
+
+        <button onclick="responder(this,true)">
+            ✅ Verdadero
+        </button>
+
+        <button onclick="responder(this,false)">
+            ❌ Falso
+        </button>
+
+    </div>
+
+    <!-- PREGUNTA 2 -->
+
+    <div class="pregunta">
+
+        <p>
+            2. El lobo ayudó a Caperucita.
+        </p>
+
+        <button class="audio"
+        onclick="leerPregunta('El lobo ayudó a Caperucita')">
+            🔊 Escuchar
+        </button>
+
+        <br><br>
+
+        <button onclick="responder(this,false)">
+            ✅ Verdadero
+        </button>
+
+        <button onclick="responder(this,true)">
+            ❌ Falso
+        </button>
+
+    </div>
+
+    <!-- PREGUNTA 3 -->
+
+    <div class="pregunta">
+
+        <p>
+            3. La mamá le dijo que hablara con extraños.
+        </p>
+
+        <button class="audio"
+        onclick="leerPregunta('La mamá le dijo que hablara con extraños')">
+            🔊 Escuchar
+        </button>
+
+        <br><br>
+
+        <button onclick="responder(this,false)">
+            ✅ Verdadero
+        </button>
+
+        <button onclick="responder(this,true)">
+            ❌ Falso
+        </button>
+
+    </div>
+
+    <p id="resultado"></p>
+
+    <button class="finalizar"
+    onclick="finalizar()">
+        🎮 Finalizar Juego
+    </button>
+
+</div>
+
+<script src="js/juego2.js"></script>
+
+</body>
+</html>

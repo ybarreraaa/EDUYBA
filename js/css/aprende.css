@@ -1,0 +1,281 @@
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    background: linear-gradient(to bottom, #87d7ff, #dd9df7);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(to right, #4e78e9, #b573eb);
+    color: white;
+    padding: 25px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    font-size: 50px;
+    margin: 0;
+}
+
+header p {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+    padding: 40px 20px;
+}
+
+/* TARJETAS */
+
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+/* CARD */
+
+.card {
+    background: white;
+    width: 260px;
+    min-height: 420px;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+/* IMÁGENES */
+
+.card img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+/* SI QUIERES USAR DIV CON FONDO */
+
+.animal {
+    width: 200px;
+    height: 200px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-bottom: 15px;
+}
+
+/* TEXTOS */
+
+.card h3 {
+    color: #2824f0;
+    font-size: 32px;
+    margin: 10px 0 5px;
+}
+
+.card p {
+    font-size: 22px;
+    color: #444;
+    margin: 0;
+}
+
+/* BOTONES */
+
+button {
+    background: linear-gradient(to right, #2490ff, #4db8ff);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 18px;
+    font-size: 20px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: linear-gradient(to right, #0d63cc, #2490ff);
+}
+
+/* BOTÓN PRINCIPAL */
+
+.boton-principal {
+    background: linear-gradient(to right, orange, #ffbf00);
+    font-size: 28px;
+    padding: 18px 35px;
+    margin-top: 30px;
+}
+
+/* JUEGO */
+
+.caja-juego {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 35px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* RESULTADO */
+
+#resultado {
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* PUNTAJE */
+
+.puntaje {
+    font-size: 25px;
+    margin-top: 15px;
+    color: #444;
+}
+
+/* OCULTAR */
+
+.oculto {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    
+    .tarjetas {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    header h1 {
+        font-size: 38px;
+    }
+} 
+/* ESTRELLAS */
+
+.estrellas{
+    font-size: 35px;
+    color: gold;
+    margin-top: 10px;
+}
+/* EFECTO APRENDIDO */
+
+.aprendido{
+
+    animation: aprender 0.8s;
+
+    box-shadow: 0 0 25px gold;
+
+    background: #fff9c4;
+}
+
+/* ANIMACIÓN */
+
+@keyframes aprender{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.08);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+}
+/* MENSAJES */
+
+#mensajeAprendido{
+
+    color: yellow;
+
+    font-size: 38px;
+
+    font-weight: bold;
+
+    margin-top: 20px;
+
+    animation: aparecer 0.5s;
+}
+
+#mensajeJuego{
+
+    color: white;
+
+    font-size: 30px;
+
+    margin-top: 10px;
+
+    animation: aparecer 0.5s;
+}
+
+/* EFECTO TARJETAS */
+
+.aprendido{
+
+    animation: brillo 0.7s;
+}
+
+@keyframes brillo{
+
+    0%{
+        transform: scale(1);
+        background: white;
+    }
+
+    50%{
+        transform: scale(1.05);
+        background: #fff59d;
+    }
+
+    100%{
+        transform: scale(1);
+        background: white;
+    }
+}
+
+/* APARECER */
+
+@keyframes aparecer{
+
+    from{
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego 1</title>
+    <link rel="stylesheet" href="css/juegos.css">
+</head>
+<body>
+
+<header>
+    <div>Juego 1: Personajes</div>
+    <div>⭐ Puntaje: <span id="puntaje">0</span></div>
+</header>
+
+<div class="contenedor">
+    <h1>Arrastra cada personaje a su nombre</h1>
+
+    <div class="zona" data-respuesta="caperucita" ondrop="soltar(event)" ondragover="permitirSoltar(event)">Caperucita Roja</div>
+    <div class="zona" data-respuesta="lobo" ondrop="soltar(event)" ondragover="permitirSoltar(event)">Lobo</div>
+    <div class="zona" data-respuesta="abuelita" ondrop="soltar(event)" ondragover="permitirSoltar(event)">Abuelita</div>
+
+    <br>
+
+    <div id="op1" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="lobo">🐺</div>
+    <div id="op2" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="abuelita">👵</div>
+    <div id="op3" class="opcion" draggable="true" ondragstart="arrastrar(event)" data-valor="caperucita">👧</div>
+
+    <br>
+
+    <button onclick="validarJuego('juego2.html')">Finalizar</button>
+    <button onclick="reiniciar()">Reintentar</button>
+
+    <p id="mensaje"></p>
+</div>
+
+<script src="js/juego1.js"></script>
+</body>
+</html>
